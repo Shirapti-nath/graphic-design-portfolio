@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Shirapti Nath — Graphic Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #080808; --surface: #100e0e; --card: #131110; --border: #1e1a18;
+  --accent: #f97316; --accent2: #fb923c; --accent3: #e11d48;
+  --text: #f5f0ee; --muted: #998880; --tag-bg: #1e1a18;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; }
+
+/* ── SCROLL REVEAL ── */
+.reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.up { transform: translateY(40px); }
+.reveal.left { transform: translateX(-40px); }
+.reveal.right { transform: translateX(40px); }
+.reveal.scale { transform: scale(0.93); }
+.reveal.visible { opacity: 1 !important; transform: none !important; }
+
+/* ── PARTICLES ── */
+#particles-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
+
+/* ── CURSOR GLOW ── */
+.cursor-glow { width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle,rgba(249,115,22,0.07) 0%,transparent 70%); position: fixed; pointer-events: none; z-index: 0; transform: translate(-50%,-50%); transition: opacity .3s; }
+
+/* ── NAV ── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 60px;
+  background: rgba(8,8,8,0.82); backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-size: 20px; font-weight: 800; letter-spacing: -0.5px; }
+.nav-logo span { background: linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.nav-links { display: flex; gap: 36px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; transition: color .2s; }
+.nav-links a:hover { color: var(--text); }
+.nav-social { display: flex; gap: 12px; align-items: center; }
+.nav-social a { width: 36px; height: 36px; border-radius: 9px; background: var(--card); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; text-decoration: none; font-size: 16px; transition: border-color .2s, transform .2s; }
+.nav-social a:hover { border-color: var(--accent2); transform: translateY(-2px); }
+.nav-cta { background: linear-gradient(135deg,#f97316,#e11d48); color: #fff; border: none; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; cursor: pointer; text-decoration: none; position: relative; overflow: hidden; transition: box-shadow .3s; }
+.nav-cta:hover { box-shadow: 0 0 30px rgba(249,115,22,0.4); }
+
+/* ── HERO ── */
+.hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 120px 60px 80px; position: relative; overflow: hidden; }
+.hero-blob { position: absolute; border-radius: 50%; filter: blur(100px); opacity: 0.11; pointer-events: none; }
+.blob1 { width: 700px; height: 700px; background: #f97316; top: -200px; right: -250px; }
+.blob2 { width: 500px; height: 500px; background: #e11d48; bottom: -150px; left: -150px; }
+.blob3 { width: 250px; height: 250px; background: #fbbf24; top: 40%; left: 45%; }
+
+.hero-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; max-width: 1200px; width: 100%; position: relative; z-index: 1; }
+.hero-badge { display: inline-flex; align-items: center; gap: 8px; background: rgba(249,115,22,0.12); border: 1px solid rgba(249,115,22,0.3); padding: 6px 16px; border-radius: 100px; font-size: 13px; color: #fb923c; margin-bottom: 24px; }
+.badge-dot { width: 7px; height: 7px; border-radius: 50%; background: #fb923c; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+.hero-title { font-size: 60px; font-weight: 900; line-height: 1.05; letter-spacing: -2px; margin-bottom: 20px; }
+.hero-title .gradient { background: linear-gradient(135deg,#f97316,#fb923c 40%,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.hero-sub { font-size: 18px; color: var(--muted); max-width: 460px; margin-bottom: 40px; line-height: 1.7; }
+.hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
+.btn-primary { background: linear-gradient(135deg,#f97316,#e11d48); color: #fff; padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-block; box-shadow: 0 0 30px rgba(249,115,22,0.3); transition: box-shadow .3s; }
+.btn-primary:hover { box-shadow: 0 0 50px rgba(249,115,22,0.55); }
+.btn-outline { border: 1px solid var(--border); color: var(--text); padding: 14px 28px; border-radius: 10px; font-size: 15px; font-weight: 600; text-decoration: none; display: inline-block; transition: border-color .2s, background .2s; }
+.btn-outline:hover { border-color: #f97316; background: rgba(249,115,22,0.05); }
+
+.hero-stats { display: flex; gap: 32px; margin-top: 48px; }
+.stat-num { font-size: 32px; font-weight: 800; background: linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.stat-label { font-size: 13px; color: var(--muted); margin-top: 2px; }
+
+/* ── HERO VISUAL ── */
+.hero-visual { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: 12px; animation: floatGrid 7s ease-in-out infinite; }
+@keyframes floatGrid { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-14px)} }
+
+.mosaic-card { border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.5); }
+.mosaic-card.tall { grid-row: span 2; }
+
+.mc-logo { background: #0d0d0d; height: 200px; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; border: 1px solid #1e1a18; }
+.logo-hex { width: 60px; height: 60px; background: linear-gradient(135deg,#f97316,#e11d48); clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); position: relative; }
+.logo-inner { position: absolute; width: 28px; height: 28px; background: #0d0d0d; clip-path: polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%); top:50%; left:50%; transform:translate(-50%,-50%); }
+.mc-logo-name { font-size: 13px; font-weight: 800; letter-spacing: 4px; text-transform: uppercase; color: #f5f0ee; }
+.mc-logo-tag { font-size: 9px; color: var(--muted); letter-spacing: 2px; }
+
+.mc-poster { background: linear-gradient(160deg,#1a0a00,#2d0d00,#1a0000); height: 200px; border: 1px solid #2a1500; display: flex; align-items: center; justify-content: center; flex-direction: column; position: relative; overflow: hidden; }
+.poster-circle { position: absolute; border-radius: 50%; border: 1px solid rgba(249,115,22,0.3); }
+.pc1 { width: 120px; height: 120px; top: -20px; right: -20px; }
+.pc2 { width: 80px; height: 80px; bottom: 10px; left: 10px; border-color: rgba(225,29,72,0.3); }
+.poster-text { text-align: center; position: relative; z-index: 1; }
+.pt-event { font-size: 8px; letter-spacing: 4px; color: #fb923c; text-transform: uppercase; margin-bottom: 6px; }
+.pt-title { font-size: 22px; font-weight: 900; line-height: 1.1; letter-spacing: -0.5px; }
+.pt-title span { background: linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.pt-line { width: 40px; height: 2px; background: linear-gradient(90deg,#f97316,#e11d48); margin: 8px auto; }
+.pt-date { font-size: 9px; color: var(--muted); letter-spacing: 2px; }
+
+.mc-social { background: #0d0a08; height: 420px; border: 1px solid #1e1a18; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.social-label { font-size: 8px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; padding: 0 4px; }
+.social-posts { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; flex: 1; }
+.sp { border-radius: 10px; overflow: hidden; position: relative; }
+.sp1 { background: linear-gradient(135deg,#f97316,#fb923c); }
+.sp2 { background: linear-gradient(135deg,#1a1a1a,#2a2a2a); display:flex; align-items:center; justify-content:center; flex-direction:column; gap:4px; }
+.sp3 { background: linear-gradient(160deg,#e11d48,#9f1239); }
+.sp4 { background: linear-gradient(135deg,#0d0d0d,#1a1a1a); border:1px solid #2a2a2a; display:flex; align-items:center; justify-content:center; }
+.sp-overlay { position:absolute; bottom:0; left:0; right:0; padding:6px 8px; background:linear-gradient(transparent,rgba(0,0,0,0.7)); font-size:7px; color:white; font-weight:600; }
+.sp-icon { font-size:20px; }
+.sp-text { font-size:8px; color:#666; }
+.sp-logo { width:30px; height:30px; background:linear-gradient(135deg,#f97316,#e11d48); border-radius:8px; }
+
+.mc-palette { background: #0d0a08; height: 180px; border: 1px solid #1e1a18; padding: 16px; display: flex; flex-direction: column; justify-content: space-between; }
+.palette-label { font-size: 9px; letter-spacing: 3px; color: var(--muted); text-transform: uppercase; }
+.palette-swatches { display: flex; gap: 8px; align-items: flex-end; }
+.swatch { border-radius: 10px; flex: 1; }
+.palette-name { font-size: 11px; font-weight: 600; color: #f5f0ee; }
+
+/* floating orbs */
+.orb { position: absolute; border-radius: 50%; pointer-events: none; }
+.orb1 { width: 10px; height: 10px; background: #f97316; top: 15%; right: 3%; animation: orbA 4s ease-in-out infinite; }
+.orb2 { width: 7px; height: 7px; background: #e11d48; bottom: 20%; left: 2%; animation: orbB 5s ease-in-out infinite 1s; }
+.orb3 { width: 14px; height: 14px; background: rgba(251,146,60,0.4); top: 55%; right: -3%; animation: orbC 6s ease-in-out infinite 0.5s; border: 1px solid #fb923c; }
+@keyframes orbA { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-28px) scale(1.3)} }
+@keyframes orbB { 0%,100%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-18px) translateX(8px)} }
+@keyframes orbC { 0%,100%{transform:translateY(0) rotate(0)} 50%{transform:translateY(-22px) rotate(180deg)} }
+
+/* ── SHARED SECTIONS ── */
+section { padding: 100px 60px; max-width: 1200px; margin: 0 auto; position: relative; z-index: 1; }
+.section-label { font-size: 12px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: #fb923c; margin-bottom: 14px; }
+.section-title { font-size: 44px; font-weight: 800; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 16px; }
+.section-sub { font-size: 17px; color: var(--muted); max-width: 540px; line-height: 1.7; margin-bottom: 60px; }
+.divider { border: none; border-top: 1px solid var(--border); margin: 0 60px; position: relative; z-index: 1; }
+
+/* ── TOOLS ── */
+.tools-grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.tool-pill { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--border); padding: 12px 22px; border-radius: 100px; font-size: 14px; font-weight: 500; transition: border-color .25s, transform .25s, box-shadow .25s; cursor: default; }
+.tool-pill:hover { border-color: #f97316; transform: translateY(-4px); box-shadow: 0 10px 30px rgba(249,115,22,0.2); }
+.tool-icon { width: 28px; height: 28px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 15px; }
+
+/* ── PROJECTS ── */
+.projects-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.project-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; cursor: pointer; transform-style: preserve-3d; transition: box-shadow .3s, border-color .3s; will-change: transform; }
+.project-card:hover { border-color: rgba(249,115,22,0.4); box-shadow: 0 30px 80px rgba(249,115,22,0.14); }
+.project-card.wide { grid-column: span 2; }
+.project-card.full { grid-column: span 3; }
+.project-visual { position: relative; overflow: hidden; }
+
+/* ── BRAND IDENTITY VISUAL ── */
+.pv-brand { height: 260px; background: #0a0808; display: flex; align-items: center; justify-content: center; gap: 30px; }
+.bll-outer { width: 90px; height: 90px; background: linear-gradient(135deg,#f97316,#e11d48); border-radius: 24px; }
+.bll-inner { position:absolute; width:42px; height:42px; background:#0a0808; border-radius:10px; top:50%; left:50%; transform:translate(-50%,-50%); }
+.bll-dot { position:absolute; width:16px; height:16px; background:linear-gradient(135deg,#f97316,#e11d48); border-radius:4px; top:16px; left:16px; }
+.bll-mark { width: 90px; height: 90px; position: relative; display: flex; align-items: center; justify-content: center; }
+.bll-name { font-size:18px; font-weight:900; letter-spacing:4px; text-transform:uppercase; }
+.bll-tagline { font-size:9px; color:var(--muted); letter-spacing:3px; }
+.brand-colors { display: flex; flex-direction: column; gap: 8px; }
+.bc-row { display:flex; gap:6px; }
+.bc-swatch { width:40px; height:40px; border-radius:10px; }
+.bc-name { font-size:8px; color:var(--muted); margin-top:4px; text-align:center; }
+
+/* ── SOCIAL MEDIA VISUAL ── */
+.pv-social { height: 260px; background: linear-gradient(160deg,#0a0808,#150a00); display: grid; grid-template-columns: repeat(3,1fr); grid-template-rows: 1fr 1fr; gap: 8px; padding: 16px; }
+.sm-post { border-radius: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; }
+.sm-post.span2 { grid-column: span 2; }
+.smp-inner { text-align: center; padding: 10px; }
+.smp-title { font-size: 10px; font-weight: 800; }
+.smp-sub { font-size: 7px; opacity: 0.7; }
+
+/* ── POSTER VISUAL ── */
+.pv-poster { height: 260px; background: #080408; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+.poster-bg-gradient { position:absolute; inset:0; background:radial-gradient(ellipse at 70% 30%,rgba(249,115,22,0.15) 0%,transparent 60%),radial-gradient(ellipse at 30% 70%,rgba(225,29,72,0.15) 0%,transparent 60%); }
+.poster-lines { position:absolute; inset:0; overflow:hidden; }
+.pl { position:absolute; height:1px; background:linear-gradient(90deg,transparent,rgba(249,115,22,0.2),transparent); width:100%; }
+.poster-content { position:relative; z-index:2; text-align:center; padding:20px; }
+.poc-tag { font-size:8px; letter-spacing:5px; color:#fb923c; text-transform:uppercase; border:1px solid rgba(249,115,22,0.3); padding:4px 12px; border-radius:100px; display:inline-block; margin-bottom:12px; }
+.poc-title { font-size:32px; font-weight:900; letter-spacing:-1px; line-height:1; }
+.poc-title .o { background:linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip:text; -webkit-text-fill-color:transparent; }
+.poc-date { font-size:9px; color:var(--muted); margin-top:12px; letter-spacing:3px; }
+.poc-line { width:50px; height:2px; background:linear-gradient(90deg,#f97316,#e11d48); margin:10px auto; }
+.poc-speakers { display:flex; justify-content:center; gap:8px; margin-top:8px; }
+.poc-sp { width:28px; height:28px; border-radius:50%; border:2px solid rgba(249,115,22,0.4); }
+
+/* ── PACKAGING VISUAL ── */
+.pv-packaging { height: 280px; background: linear-gradient(160deg,#0a0600,#150e00); display: flex; align-items: center; justify-content: center; gap: 24px; }
+.package-box { width: 120px; height: 200px; position: relative; display: flex; flex-direction: column; }
+.pb-face { border-radius: 10px; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 12px; position: relative; overflow: hidden; }
+.pb-icon { font-size: 24px; }
+.pb-brand { font-size: 8px; font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+.pb-sub { font-size: 6px; opacity: 0.7; letter-spacing: 1px; }
+.pb-stripe { position:absolute; bottom:0; left:0; right:0; height:6px; }
+
+/* ── TYPOGRAPHY VISUAL ── */
+.pv-typo { height: 280px; background: #080808; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background-color: #1e1a18; }
+.typo-panel { background: #080808; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 8px; padding: 20px; }
+.typo-letter { font-size: 80px; font-weight: 900; line-height: 1; }
+.typo-name { font-size: 9px; letter-spacing: 3px; color: var(--muted); }
+.typo-weights { display: flex; flex-direction: column; gap: 4px; width: 100%; }
+.tw { height: 8px; border-radius: 2px; background: #1e1a18; }
+.tw.active { background: linear-gradient(90deg,#f97316,#e11d48); }
+.color-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; width: 100%; }
+.cg-swatch { height: 50px; border-radius: 8px; }
+
+/* ── LOGO VARS VISUAL ── */
+.pv-logos { height: 220px; background: #060606; display: flex; align-items: center; justify-content: center; gap: 0; overflow: hidden; }
+.logo-var { flex: 1; height: 100%; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: 10px; padding: 20px; border-right: 1px solid #1e1a18; }
+.logo-var:last-child { border-right: none; }
+.lv-mark { width: 50px; height: 50px; display: flex; align-items: center; justify-content: center; }
+.lv-name { font-size: 10px; color: var(--muted); letter-spacing: 2px; }
+
+.project-info { padding: 24px; }
+.project-tags { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+.tag { padding: 4px 12px; border-radius: 100px; font-size: 11px; font-weight: 600; background: var(--tag-bg); color: var(--muted); }
+.tag.orange { background: rgba(249,115,22,0.15); color: #fb923c; }
+.tag.red { background: rgba(225,29,72,0.15); color: #f43f5e; }
+.project-name { font-size: 20px; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+.project-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+.project-meta { display: flex; gap: 20px; flex-wrap: wrap; }
+.meta-item { font-size: 12px; }
+.meta-label { color: var(--muted); margin-bottom: 2px; }
+.meta-val { font-weight: 600; }
+
+/* ── GALLERY GRID ── */
+.gallery-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; grid-auto-rows: 280px; }
+.gc { border-radius: 18px; overflow: hidden; position: relative; cursor: pointer; transition: transform .35s cubic-bezier(0.23,1,0.32,1), box-shadow .35s; }
+.gc:hover { transform: scale(1.03) translateY(-6px); box-shadow: 0 30px 70px rgba(0,0,0,0.65); z-index: 10; }
+.gc.w2 { grid-column: span 2; }
+.gc-chip { position: absolute; top: 14px; right: 14px; background: rgba(0,0,0,0.55); backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 100px; font-size: 8px; letter-spacing: 2px; color: rgba(255,255,255,0.65); text-transform: uppercase; }
+
+/* ── CASE STUDY ── */
+.case-study-wrap { background: var(--card); border: 1px solid var(--border); border-radius: 24px; overflow: hidden; }
+.cs-header { background: linear-gradient(135deg,#f97316,#fb923c 40%,#e11d48); padding: 48px; position: relative; overflow: hidden; }
+.cs-header::before { content:''; position:absolute; inset:0; background:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
+.cs-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 14px; border-radius: 100px; font-size: 11px; color: white; margin-bottom: 16px; }
+.cs-title { font-size: 36px; font-weight: 900; color: white; letter-spacing: -1px; margin-bottom: 8px; }
+.cs-sub { color: rgba(255,255,255,0.75); font-size: 16px; }
+.cs-body { padding: 48px; }
+.cs-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-bottom: 48px; }
+.cs-stat { text-align: center; background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+.cs-stat-num { font-size: 36px; font-weight: 900; background: linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.cs-stat-label { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.cs-stat-detail { font-size: 11px; color: #fb923c; margin-top: 2px; font-weight: 600; }
+.cs-phases { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.cs-phase { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; }
+.cs-phase-num { font-size: 11px; font-weight: 700; letter-spacing: 2px; color: #fb923c; margin-bottom: 10px; }
+.cs-phase-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.cs-phase-text { font-size: 13px; color: var(--muted); line-height: 1.6; }
+.cs-phase-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 12px; }
+.cs-ptag { font-size: 10px; background: rgba(249,115,22,0.12); color: #fb923c; padding: 3px 10px; border-radius: 100px; }
+
+/* ── BEFORE / AFTER ── */
+.ba-wrap { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); background: var(--card); }
+.ba-screens { display: grid; grid-template-columns: 1fr 1fr; height: 320px; }
+.ba-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 30px; gap: 16px; position: relative; }
+.ba-panel.before { background: #080808; border-right: 2px dashed var(--border); }
+.ba-panel.after { background: linear-gradient(160deg,#100800,#180a00); }
+.ba-label { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; padding: 4px 14px; border-radius: 100px; }
+.ba-label.before-lbl { background: rgba(248,113,113,0.15); color: #f87171; }
+.ba-label.after-lbl { background: rgba(249,115,22,0.15); color: #fb923c; }
+.ba-desc { font-size: 13px; color: var(--muted); text-align: center; line-height: 1.5; }
+.ba-arrow { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 48px; height: 48px; background: var(--card); border: 2px solid var(--border); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; z-index: 10; box-shadow: 0 4px 20px rgba(0,0,0,0.5); }
+
+/* old logo */
+.old-logo { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.old-logo-mark { width: 70px; height: 70px; border: 3px solid #333; border-radius: 8px; display: flex; align-items: center; justify-content: center; background: #111; }
+.old-logo-letter { font-size: 32px; font-weight: 900; color: #555; font-family: serif; }
+.old-logo-name { font-size: 11px; color: #444; letter-spacing: 1px; font-family: serif; }
+.old-logo-tag { font-size: 8px; color: #333; letter-spacing: 2px; }
+
+/* new logo */
+.new-logo { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+.new-logo-mark { width: 80px; height: 80px; background: linear-gradient(135deg,#f97316,#e11d48); border-radius: 22px; display: flex; align-items: center; justify-content: center; box-shadow: 0 15px 40px rgba(249,115,22,0.35); position: relative; }
+.new-logo-inner { width: 36px; height: 36px; background: rgba(255,255,255,0.15); border-radius: 10px; }
+.new-logo-name { font-size: 14px; font-weight: 900; letter-spacing: 5px; text-transform: uppercase; background: linear-gradient(135deg,#f97316,#e11d48); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.new-logo-tag { font-size: 8px; color: var(--muted); letter-spacing: 3px; text-transform: uppercase; }
+.new-logo-palette { display: flex; gap: 5px; margin-top: 4px; }
+.nlp { width: 16px; height: 16px; border-radius: 4px; }
+
+.ba-points { display: grid; grid-template-columns: 1fr 1fr; gap: 0; }
+.ba-point { padding: 20px 28px; border-top: 1px solid var(--border); display: flex; gap: 12px; align-items: flex-start; }
+.ba-point:nth-child(even) { border-left: 1px solid var(--border); }
+.ba-point-icon { font-size: 18px; margin-top: 2px; }
+.ba-point-text strong { display: block; font-size: 14px; font-weight: 600; margin-bottom: 2px; }
+.ba-point-text span { font-size: 12px; color: var(--muted); }
+
+/* ── SERVICES ── */
+.services-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.service-card { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 30px 26px; transition: border-color .2s, transform .3s; }
+.service-card:hover { border-color: rgba(249,115,22,0.4); transform: translateY(-4px); }
+.sc-icon { width: 52px; height: 52px; border-radius: 14px; background: rgba(249,115,22,0.12); display: flex; align-items: center; justify-content: center; font-size: 24px; margin-bottom: 18px; }
+.sc-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; }
+.sc-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 18px; }
+.sc-list { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+.sc-list li { font-size: 12px; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.sc-list li::before { content: '→'; color: #fb923c; font-size: 11px; }
+
+/* ── TESTIMONIALS ── */
+.testimonials-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+.testi-card { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 32px 28px; position: relative; transition: transform .3s, border-color .3s; }
+.testi-card:hover { border-color: rgba(249,115,22,0.4); }
+.testi-quote { font-size: 40px; line-height: 1; color: #f97316; opacity: 0.35; margin-bottom: 12px; font-family: Georgia, serif; }
+.testi-text { font-size: 14px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; }
+.testi-author { display: flex; align-items: center; gap: 12px; }
+.testi-avatar { width: 44px; height: 44px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 18px; font-weight: 700; flex-shrink: 0; }
+.testi-name { font-size: 14px; font-weight: 700; }
+.testi-role { font-size: 12px; color: var(--muted); }
+.testi-stars { color: #fbbf24; font-size: 12px; margin-top: 3px; }
+
+/* ── SKILLS ── */
+.skills-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; }
+.skill-bar-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; transition: border-color .2s; }
+.skill-bar-card:hover { border-color: rgba(249,115,22,0.4); }
+.skill-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+.skill-name { font-size: 14px; font-weight: 600; }
+.skill-pct { font-size: 13px; font-weight: 700; color: #fb923c; }
+.skill-track { height: 6px; background: #1e1a18; border-radius: 3px; overflow: hidden; }
+.skill-fill { height: 100%; border-radius: 3px; background: linear-gradient(90deg,#f97316,#e11d48); width: 0; transition: width 1.5s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── CONTACT ── */
+.contact-box { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 60px; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.contact-title { font-size: 40px; font-weight: 800; letter-spacing: -1px; margin-bottom: 16px; }
+.contact-sub { font-size: 16px; color: var(--muted); line-height: 1.7; margin-bottom: 32px; }
+.contact-links { display: flex; flex-direction: column; gap: 14px; }
+.contact-link { display: flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 15px; transition: color .2s, transform .2s; }
+.contact-link:hover { color: #fb923c; transform: translateX(4px); }
+.contact-link-icon { width: 40px; height: 40px; border-radius: 10px; background: var(--tag-bg); display: flex; align-items: center; justify-content: center; font-size: 18px; }
+.contact-form { display: flex; flex-direction: column; gap: 14px; }
+.form-input { background: #060606; border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; color: var(--text); font-size: 14px; font-family: inherit; outline: none; transition: border-color .2s, box-shadow .2s; }
+.form-input:focus { border-color: #f97316; box-shadow: 0 0 0 3px rgba(249,115,22,0.1); }
+.form-input::placeholder { color: var(--muted); }
+textarea.form-input { height: 110px; resize: none; }
+.form-btn { background: linear-gradient(135deg,#f97316,#e11d48); color: white; padding: 14px; border-radius: 10px; font-size: 15px; font-weight: 600; border: none; cursor: pointer; transition: box-shadow .3s; }
+.form-btn:hover { box-shadow: 0 0 30px rgba(249,115,22,0.4); }
+
+/* ── SUCCESS OVERLAY ── */
+.success-overlay {
+  position: fixed; inset: 0; z-index: 999;
+  background: rgba(8,8,8,0.85); backdrop-filter: blur(12px);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; pointer-events: none; transition: opacity .35s ease;
+}
+.success-overlay.show { opacity: 1; pointer-events: all; }
+.success-box {
+  background: var(--card); border: 1px solid rgba(249,115,22,0.4);
+  border-radius: 24px; padding: 52px 48px; text-align: center;
+  max-width: 420px; width: 90%;
+  box-shadow: 0 0 80px rgba(249,115,22,0.2);
+  transform: scale(0.9); transition: transform .35s cubic-bezier(0.175,0.885,0.32,1.275);
+}
+.success-overlay.show .success-box { transform: scale(1); }
+.success-icon {
+  width: 72px; height: 72px; border-radius: 50%;
+  background: linear-gradient(135deg,#f97316,#e11d48);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; margin: 0 auto 20px;
+  box-shadow: 0 0 40px rgba(249,115,22,0.4);
+  animation: successPulse 2s ease-in-out infinite;
+}
+@keyframes successPulse { 0%,100%{box-shadow:0 0 40px rgba(249,115,22,0.4)} 50%{box-shadow:0 0 60px rgba(249,115,22,0.7)} }
+.success-title { font-size: 24px; font-weight: 800; margin-bottom: 10px; letter-spacing: -0.5px; }
+.success-sub { font-size: 14px; color: var(--muted); line-height: 1.6; margin-bottom: 28px; }
+.success-wa { display: flex; align-items: center; justify-content: center; gap: 8px; background: #25d366; color: white; padding: 12px 24px; border-radius: 10px; font-size: 14px; font-weight: 600; margin-bottom: 14px; border: none; cursor: pointer; width: 100%; transition: opacity .2s; }
+.success-wa:hover { opacity: 0.88; }
+.success-close { font-size: 13px; color: var(--muted); cursor: pointer; text-decoration: underline; transition: color .2s; background: none; border: none; }
+.success-close:hover { color: var(--text); }
+
+footer { text-align: center; padding: 40px 60px; border-top: 1px solid var(--border); color: var(--muted); font-size: 13px; position: relative; z-index: 1; }
+footer span { color: #fb923c; }
+
+@media (max-width:900px) {
+  nav { padding:16px 24px; } .nav-links { display:none; }
+  .hero { padding:100px 24px 60px; }
+  .hero-inner { grid-template-columns:1fr; } .hero-title { font-size:38px; }
+  .hero-visual { display:none; }
+  section { padding:60px 24px; }
+  .projects-grid { grid-template-columns:1fr; }
+  .project-card.wide,.project-card.full { grid-column:span 1; }
+  .services-grid,.testimonials-grid { grid-template-columns:1fr; }
+  .skills-grid { grid-template-columns:1fr 1fr; }
+  .cs-grid,.cs-phases { grid-template-columns:1fr; }
+  .ba-screens { grid-template-columns:1fr; height:auto; }
+  .ba-panel.before { border-right:none; border-bottom:2px dashed var(--border); }
+  .ba-points { grid-template-columns:1fr; }
+  .ba-point:nth-child(even) { border-left:none; }
+  .contact-box { grid-template-columns:1fr; padding:32px; }
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles-canvas"></canvas>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="successOverlay">
+  <div class="success-box">
+    <div class="success-icon">✓</div>
+    <div class="success-title">Message Sent!</div>
+    <p class="success-sub">WhatsApp has opened with your message pre-filled.<br>Shirapti will get back to you shortly.</p>
+    <button class="success-wa" onclick="window.open('https://wa.me/919842644796','_blank')">
+      <span>💬</span> Open WhatsApp Again
+    </button>
+    <button class="success-close" onclick="document.getElementById('successOverlay').classList.remove('show')">Close</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>Shirapti</span> Nath</div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#casestudy">Case Study</a>
+    <a href="#services">Services</a>
+    <a href="#testimonials">Reviews</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <div class="nav-social">
+      <a href="https://www.instagram.com/shirapti27/" target="_blank" title="Instagram">📸</a>
+      <a href="https://www.linkedin.com/in/shirapti/" target="_blank" title="LinkedIn">💼</a>
+    </div>
+    <a href="mailto:shirapti27@gmail.com" class="nav-cta">Hire Me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-blob blob1" data-parallax="30"></div>
+  <div class="hero-blob blob2" data-parallax="20"></div>
+  <div class="hero-blob blob3" data-parallax="45"></div>
+  <div class="hero-inner">
+    <div class="reveal left">
+      <div class="hero-badge"><span class="badge-dot"></span> Open to New Projects</div>
+      <h1 class="hero-title">Graphic Designer<br><span class="gradient">Visual Stories</span><br>That Convert</h1>
+      <p class="hero-sub">I craft bold, intentional visual identities — from brand logos and posters to social media kits and packaging that make brands unforgettable.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn-primary">View My Work</a>
+        <a href="#contact" class="btn-outline">Let's Talk</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num counter" data-target="20">0</div><div class="stat-label">Brands Designed</div></div>
+        <div><div class="stat-num counter" data-target="50">0</div><div class="stat-label">Creatives Made</div></div>
+        <div><div class="stat-num" style="font-size:28px;">100%</div><div class="stat-label">Original Work</div></div>
+      </div>
+    </div>
+
+    <!-- Design Mosaic -->
+    <div class="hero-visual reveal right">
+      <div class="orb orb1"></div>
+      <div class="orb orb2"></div>
+      <div class="orb orb3"></div>
+      <!-- tall: social grid -->
+      <div class="mosaic-card tall" data-parallax="10">
+        <div class="mc-social">
+          <div class="social-label">Social Media Kit</div>
+          <div class="social-posts">
+            <div class="sp sp1"><div class="sp-overlay">Brand Post</div></div>
+            <div class="sp sp2"><div class="sp-icon">✦</div><div class="sp-text">Quote Card</div></div>
+            <div class="sp sp3"><div class="sp-overlay">Campaign</div></div>
+            <div class="sp sp4"><div class="sp-logo"></div></div>
+          </div>
+        </div>
+      </div>
+      <!-- right col -->
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div class="mosaic-card" data-parallax="18">
+          <div class="mc-logo">
+            <div style="position:relative;width:60px;height:60px;">
+              <div class="logo-hex"></div>
+              <div class="logo-inner"></div>
+            </div>
+            <div class="mc-logo-name">Nexus</div>
+            <div class="mc-logo-tag">Brand Identity</div>
+          </div>
+        </div>
+        <div class="mosaic-card" data-parallax="12">
+          <div class="mc-poster">
+            <div class="poster-circle pc1"></div>
+            <div class="poster-circle pc2"></div>
+            <div class="poster-text">
+              <div class="pt-event">Design Conference</div>
+              <div class="pt-title"><span>PULSE</span><br>2025</div>
+              <div class="pt-line"></div>
+              <div class="pt-date">June 14 · Bangalore</div>
+            </div>
+          </div>
+        </div>
+        <div class="mosaic-card" data-parallax="8">
+          <div class="mc-palette">
+            <div class="palette-label">Brand Palette · Bloom Café</div>
+            <div class="palette-swatches">
+              <div><div class="swatch" style="height:50px;background:#f97316;"></div><div style="font-size:7px;color:#666;margin-top:3px;text-align:center;">#F97316</div></div>
+              <div><div class="swatch" style="height:40px;background:#e11d48;"></div><div style="font-size:7px;color:#666;margin-top:3px;text-align:center;">#E11D48</div></div>
+              <div><div class="swatch" style="height:35px;background:#fbbf24;"></div><div style="font-size:7px;color:#666;margin-top:3px;text-align:center;">#FBBF24</div></div>
+              <div><div class="swatch" style="height:25px;background:#f5f0ee;"></div><div style="font-size:7px;color:#666;margin-top:3px;text-align:center;">#F5F0EE</div></div>
+            </div>
+            <div class="palette-name">Bloom Café Brand System</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<hr class="divider" />
+
+<!-- TOOLS -->
+<section class="reveal up">
+  <div class="section-label">Toolkit</div>
+  <h2 class="section-title">Tools I Use</h2>
+  <div class="tools-grid">
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(249,115,22,0.12);">🖋️</div> Adobe Illustrator</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(0,180,216,0.12);">🖼️</div> Adobe Photoshop</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(255,160,0,0.12);">📐</div> Adobe XD</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(124,58,237,0.12);">🎨</div> Figma</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(0,200,150,0.12);">✏️</div> Canva Pro</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(248,113,113,0.12);">🎞️</div> Adobe InDesign</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(167,139,250,0.12);">📦</div> Mockup Tools</div>
+    <div class="tool-pill"><div class="tool-icon" style="background:rgba(52,211,153,0.12);">🎬</div> After Effects</div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- PROJECTS -->
+<section id="work">
+  <div class="section-label reveal up">Selected Work</div>
+  <h2 class="section-title reveal up">Featured Projects</h2>
+  <p class="section-sub reveal up">Brand identities, social media kits, poster series, and packaging designs crafted for real-world impact.</p>
+  <div class="reveal up" style="display:inline-flex;align-items:center;gap:8px;background:rgba(249,115,22,0.08);border:1px solid rgba(249,115,22,0.2);padding:8px 18px;border-radius:100px;font-size:12px;color:var(--muted);margin-bottom:40px;">
+    <span style="color:#fb923c;">ℹ</span> All projects shown are concept &amp; practice work created for portfolio purposes.
+  </div>
+  <div class="projects-grid">
+
+    <!-- Brand Identity -->
+    <div class="project-card reveal left">
+      <div class="project-visual pv-brand">
+        <div style="display:flex;flex-direction:column;align-items:center;gap:12px;">
+          <div class="bll-mark"><div class="bll-outer"></div><div class="bll-inner"></div><div class="bll-dot"></div></div>
+          <div class="bll-name" style="background:linear-gradient(135deg,#f97316,#e11d48);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">NEXUS</div>
+          <div class="bll-tagline">TECHNOLOGY SOLUTIONS</div>
+        </div>
+        <div class="brand-colors">
+          <div class="bc-row"><div><div class="bc-swatch" style="background:#f97316;"></div><div class="bc-name">Primary</div></div><div><div class="bc-swatch" style="background:#e11d48;"></div><div class="bc-name">Accent</div></div></div>
+          <div class="bc-row"><div><div class="bc-swatch" style="background:#0a0a0a;"></div><div class="bc-name">Dark</div></div><div><div class="bc-swatch" style="background:#f5f0ee;border:1px solid #1e1a18;"></div><div class="bc-name">Light</div></div></div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag orange">Brand Identity</span><span class="tag">Illustrator</span><span class="tag">Logo Design</span></div>
+        <div class="project-name">Nexus Tech — Brand Identity</div>
+        <p class="project-desc">Complete brand identity for a B2B tech startup — logo, brand guidelines, colour palette, typography system, and all collateral assets.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">Logo + Brand Kit</div></div><div class="meta-item"><div class="meta-label">Tool</div><div class="meta-val">Illustrator + PS</div></div></div>
+      </div>
+    </div>
+
+    <!-- Social Media Kit -->
+    <div class="project-card reveal up">
+      <div class="project-visual pv-social">
+        <div class="sm-post span2" style="background:linear-gradient(135deg,#f97316,#e11d48);"><div class="smp-inner"><div class="smp-title">☕ Bloom Café</div><div class="smp-sub">Where Every Cup Tells a Story</div></div></div>
+        <div class="sm-post" style="background:#1a0d00;border:1px solid #2a1a00;"><div class="smp-inner"><div style="font-size:18px;">☕</div><div class="smp-sub" style="color:#fb923c;">Story</div></div></div>
+        <div class="sm-post" style="background:linear-gradient(135deg,#fbbf24,#f97316);"><div class="smp-inner"><div class="smp-title" style="font-size:8px;">DAILY SPECIAL</div></div></div>
+        <div class="sm-post" style="background:linear-gradient(135deg,#1a0800,#2d1200);"><div style="width:30px;height:30px;background:linear-gradient(135deg,#f97316,#e11d48);border-radius:8px;"></div></div>
+        <div class="sm-post" style="background:linear-gradient(135deg,#e11d48,#9f1239);"><div class="smp-inner"><div class="smp-title" style="font-size:8px;">REEL</div></div></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag red">Social Media</span><span class="tag">Canva Pro</span><span class="tag">Photoshop</span></div>
+        <div class="project-name">Bloom Café — Social Media Kit</div>
+        <p class="project-desc">30-piece social media kit including Instagram posts, stories, reel covers, and highlight icons — all templated for easy weekly use.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">30 Templates</div></div><div class="meta-item"><div class="meta-label">Formats</div><div class="meta-val">Post + Story + Reel</div></div></div>
+      </div>
+    </div>
+
+    <!-- Poster -->
+    <div class="project-card reveal right">
+      <div class="project-visual pv-poster">
+        <div class="poster-bg-gradient"></div>
+        <div class="poster-lines"><div class="pl" style="top:20%;"></div><div class="pl" style="top:50%;"></div><div class="pl" style="top:80%;"></div></div>
+        <div class="poster-content">
+          <div class="poc-tag">Design Conference 2025</div>
+          <div class="poc-title"><span class="o">PULSE</span><br>CONF</div>
+          <div class="poc-line"></div>
+          <div class="poc-date">June 14 · Bangalore, India</div>
+          <div class="poc-speakers">
+            <div class="poc-sp" style="background:linear-gradient(135deg,#f97316,#e11d48);"></div>
+            <div class="poc-sp" style="background:linear-gradient(135deg,#7c3aed,#a855f7);"></div>
+            <div class="poc-sp" style="background:linear-gradient(135deg,#06b6d4,#0891b2);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag orange">Poster Design</span><span class="tag">Illustrator</span><span class="tag">Print Ready</span></div>
+        <div class="project-name">PulseConf 2025 — Poster Series</div>
+        <p class="project-desc">Series of 5 event posters for a design conference — digital and print versions with bold typography and custom graphic elements.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">5 Poster Variants</div></div><div class="meta-item"><div class="meta-label">Format</div><div class="meta-val">Digital + Print</div></div></div>
+      </div>
+    </div>
+
+    <!-- Packaging (wide) -->
+    <div class="project-card wide reveal up">
+      <div class="project-visual pv-packaging">
+        <div class="package-box"><div class="pb-face" style="background:linear-gradient(160deg,#1a0800,#2d1200);"><div class="pb-icon">🌿</div><div class="pb-brand" style="color:#fb923c;">URBAN</div><div class="pb-sub">THREADS</div><div class="pb-stripe" style="background:linear-gradient(90deg,#f97316,#e11d48);"></div></div></div>
+        <div class="package-box" style="margin-top:-30px;"><div class="pb-face" style="background:linear-gradient(160deg,#f97316,#e11d48);height:180px;"><div style="font-size:30px;">🧵</div><div class="pb-brand" style="color:white;font-size:10px;">URBAN THREADS</div><div style="font-size:7px;color:rgba(255,255,255,0.7);letter-spacing:2px;">EST. 2021</div></div></div>
+        <div class="package-box"><div class="pb-face" style="background:linear-gradient(160deg,#0d0d0d,#1a1a1a);border:1px solid #2a1a00;"><div style="width:40px;height:40px;background:linear-gradient(135deg,#f97316,#e11d48);border-radius:10px;"></div><div class="pb-brand" style="color:#f5f0ee;">URBAN</div><div class="pb-sub">THREADS</div><div class="pb-stripe" style="background:linear-gradient(90deg,#f97316,#e11d48);"></div></div></div>
+        <div style="display:flex;flex-direction:column;gap:10px;"><div style="background:#1a0800;border:1px solid #2a1500;border-radius:10px;padding:14px;width:100px;"><div style="font-size:8px;color:#fb923c;letter-spacing:2px;">HANG TAG</div><div style="width:100%;height:40px;background:linear-gradient(135deg,#f97316,#e11d48);border-radius:6px;margin-top:8px;"></div><div style="height:6px;background:#2a1500;border-radius:2px;margin-top:6px;"></div><div style="height:6px;background:#2a1500;border-radius:2px;margin-top:4px;width:70%;"></div></div><div style="background:#1a0800;border:1px solid #2a1500;border-radius:10px;padding:14px;width:100px;"><div style="font-size:8px;color:#fb923c;letter-spacing:2px;">LABEL</div><div style="height:24px;background:linear-gradient(90deg,#f97316,#e11d48);border-radius:4px;margin-top:8px;display:flex;align-items:center;justify-content:center;font-size:7px;font-weight:800;color:white;letter-spacing:2px;">URBAN THREADS</div></div></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag orange">Packaging</span><span class="tag red">Brand System</span><span class="tag">Illustrator</span><span class="tag">Photoshop</span></div>
+        <div class="project-name">Urban Threads — Packaging & Brand Collateral</div>
+        <p class="project-desc">Full packaging system — box design, hang tags, labels, and tissue paper pattern. Premium feel with eco-conscious values through natural textures and earthy tones.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">Packaging System</div></div><div class="meta-item"><div class="meta-label">Format</div><div class="meta-val">Print-Ready Files</div></div></div>
+      </div>
+    </div>
+
+    <!-- Typography -->
+    <div class="project-card reveal left">
+      <div class="project-visual pv-typo">
+        <div class="typo-panel"><div class="typo-letter" style="background:linear-gradient(135deg,#f97316,#e11d48);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">Aa</div><div class="typo-name">Inter · Display</div><div class="typo-weights"><div class="tw active" style="width:30%;"></div><div class="tw active" style="width:50%;"></div><div class="tw active" style="width:70%;"></div><div class="tw" style="width:90%;"></div></div></div>
+        <div class="typo-panel"><div class="typo-letter" style="color:#1e1a18;font-size:60px;">Gg</div><div class="typo-name">Body · Regular</div><div class="typo-weights"><div class="tw" style="width:100%;"></div><div class="tw" style="width:80%;"></div><div class="tw" style="width:100%;"></div></div></div>
+        <div class="typo-panel"><div class="color-grid"><div class="cg-swatch" style="background:#f97316;"></div><div class="cg-swatch" style="background:#e11d48;"></div><div class="cg-swatch" style="background:#fbbf24;"></div><div class="cg-swatch" style="background:#f5f0ee;border:1px solid #1e1a18;"></div></div><div class="typo-name" style="margin-top:8px;">Colour System</div></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag orange">Typography</span><span class="tag">Brand Guide</span><span class="tag">Figma</span></div>
+        <div class="project-name">Lumis — Visual Brand Guide</div>
+        <p class="project-desc">Complete brand style guide covering typography scale, colour tokens, spacing rules, and do/don't usage examples for a lifestyle brand.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Deliverables</div><div class="meta-val">Brand Guide PDF</div></div><div class="meta-item"><div class="meta-label">Pages</div><div class="meta-val">24-page Document</div></div></div>
+      </div>
+    </div>
+
+    <!-- Logo Variants (full) -->
+    <div class="project-card full reveal up">
+      <div class="project-visual pv-logos">
+        <div class="logo-var"><div class="lv-mark"><div style="width:40px;height:40px;background:linear-gradient(135deg,#f97316,#e11d48);border-radius:12px;"></div></div><div class="lv-name">Primary</div></div>
+        <div class="logo-var"><div class="lv-mark"><div style="width:40px;height:40px;border:3px solid #f97316;border-radius:12px;"></div></div><div class="lv-name">Outline</div></div>
+        <div class="logo-var"><div class="lv-mark"><div style="width:40px;height:40px;background:#f5f0ee;border-radius:50%;display:flex;align-items:center;justify-content:center;"><div style="width:20px;height:20px;background:#080808;border-radius:4px;"></div></div></div><div class="lv-name">Reversed</div></div>
+        <div class="logo-var"><div class="lv-mark"><div style="width:40px;height:4px;background:linear-gradient(90deg,#f97316,#e11d48);border-radius:2px;"></div></div><div class="lv-name">Wordmark</div></div>
+        <div class="logo-var"><div class="lv-mark"><div style="font-size:28px;font-weight:900;color:#1e1a18;">N</div></div><div class="lv-name">Monogram</div></div>
+        <div class="logo-var"><div class="lv-mark"><div style="width:40px;height:40px;background:#080808;border-radius:10px;display:flex;align-items:center;justify-content:center;"><div style="width:20px;height:20px;background:linear-gradient(135deg,#f97316,#e11d48);border-radius:5px;"></div></div></div><div class="lv-name">App Icon</div></div>
+      </div>
+      <div class="project-info">
+        <div class="project-tags"><span class="tag orange">Logo System</span><span class="tag">Multi-Variant</span><span class="tag">Illustrator</span></div>
+        <div class="project-name">Nexus — Logo Variants & Usage System</div>
+        <p class="project-desc">6-variant logo system — primary, outlined, reversed, wordmark, monogram, and app icon — delivered in SVG, PNG, and PDF for any use case.</p>
+        <div class="project-meta"><div class="meta-item"><div class="meta-label">Variants</div><div class="meta-val">6 Logo Files</div></div><div class="meta-item"><div class="meta-label">Formats</div><div class="meta-val">SVG · PNG · PDF</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- DESIGN GALLERY -->
+<section id="gallery">
+  <div class="section-label reveal up">Creative Samples</div>
+  <h2 class="section-title reveal up">Design Gallery</h2>
+  <p class="section-sub reveal up">10 original concept pieces across restaurants, tech, fashion, fitness, music, real estate, beauty, retail, lifestyle &amp; social causes.</p>
+
+  <div class="gallery-grid">
+
+    <!-- 1. ZOVA Restaurant Brand (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0800,#3d1200,#1a0500);">
+        <div style="position:absolute;width:200px;height:200px;border-radius:50%;border:1px solid rgba(249,115,22,0.08);top:-80px;right:-80px;"></div>
+        <div style="position:absolute;width:130px;height:130px;border-radius:50%;border:1px solid rgba(249,115,22,0.12);top:-40px;right:-40px;"></div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:8px;letter-spacing:4px;color:rgba(249,115,22,0.6);">EST. 2019</div>
+              <div style="font-size:32px;font-weight:900;letter-spacing:2px;line-height:1;margin-top:2px;">ZOVA</div>
+              <div style="font-size:7px;letter-spacing:5px;color:#fb923c;margin-top:3px;">FINE DINING</div>
+            </div>
+            <div style="width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#f97316,#e11d48);display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 0 20px rgba(249,115,22,0.3);">🍽</div>
+          </div>
+          <div style="background:rgba(249,115,22,0.07);border:1px solid rgba(249,115,22,0.18);border-radius:12px;padding:14px;">
+            <div style="font-size:7px;letter-spacing:3px;color:#fb923c;margin-bottom:10px;">CHEF'S SELECTION</div>
+            <div style="height:5px;background:rgba(255,255,255,0.07);border-radius:3px;margin-bottom:6px;"></div>
+            <div style="height:5px;background:rgba(255,255,255,0.05);border-radius:3px;width:72%;margin-bottom:6px;"></div>
+            <div style="height:5px;background:rgba(255,255,255,0.07);border-radius:3px;width:88%;"></div>
+          </div>
+          <div style="font-size:7px;color:rgba(255,255,255,0.2);letter-spacing:2px;">AUTHENTIC CUISINE · FINEST INGREDIENTS</div>
+        </div>
+      </div>
+      <div class="gc-chip">Restaurant Brand</div>
+    </div>
+
+    <!-- 2. KRAIT LABS Tech (2x1 wide) -->
+    <div class="gc w2 reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#030d08,#0a1f14,#040d0a);">
+        <div style="position:absolute;top:35%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.12),transparent);"></div>
+        <div style="position:absolute;top:65%;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.08),transparent);"></div>
+        <div style="position:absolute;left:33%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(52,211,153,0.1),transparent);"></div>
+        <div style="position:absolute;left:66%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(52,211,153,0.07),transparent);"></div>
+        <div style="position:absolute;bottom:-50px;right:-50px;width:180px;height:180px;border-radius:50%;background:radial-gradient(circle,rgba(52,211,153,0.07),transparent);"></div>
+        <div style="position:absolute;inset:0;padding:36px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center;">
+          <div>
+            <div style="display:flex;align-items:center;gap:14px;margin-bottom:18px;">
+              <div style="width:50px;height:50px;background:linear-gradient(135deg,#059669,#34d399);clip-path:polygon(50% 0%,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);flex-shrink:0;box-shadow:0 0 24px rgba(52,211,153,0.3);"></div>
+              <div>
+                <div style="font-size:20px;font-weight:900;letter-spacing:1px;line-height:1;">KRAIT</div>
+                <div style="font-size:7px;letter-spacing:5px;color:#34d399;opacity:0.8;margin-top:3px;">LABORATORIES</div>
+              </div>
+            </div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.35);line-height:1.7;margin-bottom:20px;">Next-generation AI solutions for enterprise-scale challenges.</div>
+            <div style="display:flex;gap:6px;">
+              <div style="padding:4px 12px;border:1px solid rgba(52,211,153,0.35);border-radius:100px;font-size:8px;color:#34d399;">AI</div>
+              <div style="padding:4px 12px;border:1px solid rgba(52,211,153,0.2);border-radius:100px;font-size:8px;color:rgba(52,211,153,0.55);">MACHINE LEARNING</div>
+              <div style="padding:4px 12px;border:1px solid rgba(52,211,153,0.2);border-radius:100px;font-size:8px;color:rgba(52,211,153,0.5);">DATA</div>
+            </div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            <div style="background:rgba(52,211,153,0.06);border:1px solid rgba(52,211,153,0.15);border-radius:12px;padding:14px;">
+              <div style="font-size:7px;letter-spacing:2px;color:rgba(52,211,153,0.55);margin-bottom:8px;">PROCESSING SPEED</div>
+              <div style="height:4px;background:rgba(52,211,153,0.1);border-radius:2px;overflow:hidden;margin-bottom:6px;"><div style="width:85%;height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:2px;"></div></div>
+              <div style="font-size:11px;font-weight:700;color:#34d399;">85% faster</div>
+            </div>
+            <div style="background:rgba(52,211,153,0.04);border:1px solid rgba(52,211,153,0.1);border-radius:12px;padding:14px;">
+              <div style="font-size:7px;letter-spacing:2px;color:rgba(52,211,153,0.45);margin-bottom:8px;">ACCURACY RATE</div>
+              <div style="height:4px;background:rgba(52,211,153,0.08);border-radius:2px;overflow:hidden;margin-bottom:6px;"><div style="width:97%;height:100%;background:linear-gradient(90deg,#059669,#34d399);border-radius:2px;"></div></div>
+              <div style="font-size:11px;font-weight:700;color:#34d399;">97.3%</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Tech Branding</div>
+    </div>
+
+    <!-- 3. MIRA Fashion (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:#050505;">
+        <div style="position:absolute;left:20px;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(180,147,58,0.25),transparent);"></div>
+        <div style="position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;">
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:7px;letter-spacing:5px;color:#a87c3a;">MIRA CO.</div>
+            <div style="font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.18);">SS '25</div>
+          </div>
+          <div style="text-align:center;padding:16px 0;">
+            <div style="font-size:80px;font-weight:900;line-height:0.85;letter-spacing:-5px;background:linear-gradient(180deg,#c9a84c,#8a6320);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">M</div>
+            <div style="width:36px;height:1px;background:linear-gradient(90deg,transparent,#a87c3a,transparent);margin:14px auto;"></div>
+            <div style="font-size:7px;letter-spacing:7px;color:#a87c3a;">LUXURY FASHION</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:7px;color:rgba(255,255,255,0.18);letter-spacing:2px;">SINCE 2018</div>
+            <div style="width:30px;height:30px;border:1px solid rgba(168,124,58,0.4);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:12px;color:#a87c3a;">→</div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Fashion Brand</div>
+    </div>
+
+    <!-- 4. PULSE Fitness (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0000,#3a0000);">
+        <div style="position:absolute;top:0;right:0;width:65%;height:100%;background:linear-gradient(135deg,#7f1d1d,#dc2626);clip-path:polygon(25% 0%,100% 0%,100% 100%,0% 100%);opacity:0.55;"></div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="font-size:7px;letter-spacing:5px;color:rgba(255,255,255,0.4);">FITNESS STUDIO</div>
+          <div>
+            <div style="font-size:54px;font-weight:900;line-height:0.85;letter-spacing:-2px;text-transform:uppercase;">PUSH<br>YOUR<br>LIMIT</div>
+            <div style="width:36px;height:3px;background:#ef4444;margin-top:16px;border-radius:2px;"></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="font-size:7px;letter-spacing:3px;color:rgba(255,255,255,0.35);">JOIN NOW</div>
+            <div style="background:#ef4444;padding:6px 14px;border-radius:100px;font-size:7px;font-weight:800;letter-spacing:2px;">PULSE GYM</div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Fitness Poster</div>
+    </div>
+
+    <!-- 5. ECHO Music Festival (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0d0020,#1a0040,#0d0030);">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;">
+          <div style="position:absolute;width:300px;height:300px;border-radius:50%;border:1px solid rgba(168,85,247,0.1);"></div>
+          <div style="position:absolute;width:230px;height:230px;border-radius:50%;border:1px solid rgba(168,85,247,0.14);"></div>
+          <div style="position:absolute;width:160px;height:160px;border-radius:50%;border:1px solid rgba(168,85,247,0.18);"></div>
+          <div style="position:absolute;width:90px;height:90px;border-radius:50%;border:1px solid rgba(168,85,247,0.25);"></div>
+          <div style="position:absolute;width:36px;height:36px;border-radius:50%;background:rgba(168,85,247,0.2);border:1px solid rgba(168,85,247,0.4);"></div>
+        </div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="text-align:center;">
+            <div style="font-size:7px;letter-spacing:6px;color:rgba(168,85,247,0.65);margin-bottom:6px;">MUSIC FESTIVAL</div>
+            <div style="font-size:42px;font-weight:900;letter-spacing:-2px;background:linear-gradient(135deg,#a855f7,#ec4899);-webkit-background-clip:text;-webkit-text-fill-color:transparent;line-height:1;">ECHO</div>
+            <div style="font-size:8px;letter-spacing:5px;color:rgba(255,255,255,0.35);margin-top:4px;">FEST 2025</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:8px;color:rgba(255,255,255,0.3);letter-spacing:3px;margin-bottom:12px;">AUG 22 · BANGALORE</div>
+            <div style="display:flex;justify-content:center;gap:6px;">
+              <div style="background:rgba(168,85,247,0.15);border:1px solid rgba(168,85,247,0.3);padding:4px 10px;border-radius:100px;font-size:7px;color:#a855f7;">ELECTRONIC</div>
+              <div style="background:rgba(236,72,153,0.12);border:1px solid rgba(236,72,153,0.25);padding:4px 10px;border-radius:100px;font-size:7px;color:#ec4899;">INDIE</div>
+              <div style="background:rgba(168,85,247,0.1);border:1px solid rgba(168,85,247,0.2);padding:4px 10px;border-radius:100px;font-size:7px;color:rgba(168,85,247,0.6);">LIVE</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Event Poster</div>
+    </div>
+
+    <!-- 6. PRESTIGE Real Estate (2x1 wide) -->
+    <div class="gc w2 reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#03050f,#060a1e,#03050f);">
+        <div style="position:absolute;bottom:0;right:0;width:320px;height:230px;clip-path:polygon(100% 0%,100% 100%,0% 100%);background:linear-gradient(135deg,rgba(180,147,60,0.05),rgba(180,147,60,0.02));border-top:1px solid rgba(180,147,60,0.07);border-left:1px solid rgba(180,147,60,0.05);"></div>
+        <!-- CSS house -->
+        <div style="position:absolute;right:70px;bottom:44px;">
+          <div style="position:relative;width:110px;height:88px;">
+            <div style="position:absolute;bottom:0;left:8px;right:8px;height:56px;background:rgba(180,147,60,0.05);border:1px solid rgba(180,147,60,0.14);border-bottom:none;"></div>
+            <div style="position:absolute;top:0;left:0;right:0;width:0;height:0;border-left:55px solid transparent;border-right:55px solid transparent;border-bottom:32px solid rgba(180,147,60,0.1);"></div>
+            <div style="position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:16px;height:28px;background:rgba(180,147,60,0.13);border:1px solid rgba(180,147,60,0.22);"></div>
+            <div style="position:absolute;bottom:22px;left:16px;width:16px;height:14px;background:rgba(180,147,60,0.08);border:1px solid rgba(180,147,60,0.18);"></div>
+            <div style="position:absolute;bottom:22px;right:16px;width:16px;height:14px;background:rgba(180,147,60,0.08);border:1px solid rgba(180,147,60,0.18);"></div>
+          </div>
+        </div>
+        <div style="position:absolute;inset:0;padding:38px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+            <div>
+              <div style="font-size:7px;letter-spacing:6px;color:rgba(180,147,60,0.55);margin-bottom:8px;">REAL ESTATE</div>
+              <div style="font-size:34px;font-weight:900;letter-spacing:-1px;line-height:1;color:#f5f0ee;">PRESTIGE</div>
+              <div style="font-size:8px;letter-spacing:5px;color:#b4933c;margin-top:5px;">LUXURY HOMES</div>
+            </div>
+            <div style="text-align:right;">
+              <div style="font-size:26px;font-weight:900;color:#b4933c;line-height:1;">₹2.5Cr</div>
+              <div style="font-size:7px;color:rgba(255,255,255,0.25);letter-spacing:2px;margin-top:3px;">STARTING FROM</div>
+            </div>
+          </div>
+          <div style="display:flex;gap:14px;">
+            <div style="flex:1;background:rgba(180,147,60,0.05);border:1px solid rgba(180,147,60,0.14);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:15px;font-weight:800;color:#b4933c;">3 BHK</div>
+              <div style="font-size:6px;letter-spacing:3px;color:rgba(255,255,255,0.25);margin-top:3px;">APARTMENTS</div>
+            </div>
+            <div style="flex:1;background:rgba(180,147,60,0.05);border:1px solid rgba(180,147,60,0.14);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:15px;font-weight:800;color:#b4933c;">1800</div>
+              <div style="font-size:6px;letter-spacing:3px;color:rgba(255,255,255,0.25);margin-top:3px;">SQ. FEET</div>
+            </div>
+            <div style="flex:1;background:rgba(180,147,60,0.05);border:1px solid rgba(180,147,60,0.14);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:15px;font-weight:800;color:#b4933c;">5 ★</div>
+              <div style="font-size:6px;letter-spacing:3px;color:rgba(255,255,255,0.25);margin-top:3px;">AMENITIES</div>
+            </div>
+            <div style="flex:1;background:rgba(180,147,60,0.05);border:1px solid rgba(180,147,60,0.14);border-radius:10px;padding:12px;text-align:center;">
+              <div style="font-size:15px;font-weight:800;color:#b4933c;">RERA</div>
+              <div style="font-size:6px;letter-spacing:3px;color:rgba(255,255,255,0.25);margin-top:3px;">APPROVED</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Real Estate</div>
+    </div>
+
+    <!-- 7. GLOW Beauty (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#1a0508,#2d0a12,#1a0508);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 38%,rgba(251,113,133,0.13),transparent 58%);"></div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="text-align:center;">
+            <div style="width:58px;height:58px;border-radius:50%;background:linear-gradient(135deg,rgba(251,113,133,0.18),rgba(244,114,182,0.08));border:1px solid rgba(251,113,133,0.28);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px;box-shadow:0 0 20px rgba(251,113,133,0.15);">✦</div>
+            <div style="font-size:32px;font-weight:300;letter-spacing:10px;color:#f9a8d4;line-height:1;">GLOW</div>
+            <div style="width:28px;height:1px;background:rgba(249,168,212,0.38);margin:10px auto;"></div>
+            <div style="font-size:7px;letter-spacing:5px;color:rgba(249,168,212,0.45);">SKINCARE ESSENTIALS</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(251,113,133,0.06);border:1px solid rgba(251,113,133,0.12);border-radius:9px;">
+              <div style="font-size:8px;color:rgba(249,168,212,0.65);">Vitamin C Serum</div>
+              <div style="font-size:9px;font-weight:700;color:#f9a8d4;">₹899</div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:9px 12px;background:rgba(251,113,133,0.04);border:1px solid rgba(251,113,133,0.08);border-radius:9px;">
+              <div style="font-size:8px;color:rgba(249,168,212,0.45);">Hydra Moisturiser</div>
+              <div style="font-size:9px;font-weight:700;color:rgba(249,168,212,0.65);">₹649</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Beauty Brand</div>
+    </div>
+
+    <!-- 8. FLASHMART Sale (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,#020814,#040e24);">
+        <div style="position:absolute;top:-10px;right:24px;width:70px;height:150px;background:linear-gradient(180deg,rgba(251,146,60,0.18),transparent);clip-path:polygon(38% 0%,78% 0%,58% 44%,100% 44%,28% 100%,48% 54%,8% 54%);"></div>
+        <div style="position:absolute;bottom:-50px;left:-50px;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(59,130,246,0.07),transparent);"></div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div><div style="background:linear-gradient(135deg,#f97316,#fb923c);padding:4px 12px;border-radius:100px;font-size:7px;font-weight:800;color:white;letter-spacing:3px;display:inline-block;">⚡ FLASH SALE</div></div>
+          <div>
+            <div style="font-size:7px;letter-spacing:4px;color:rgba(255,255,255,0.35);margin-bottom:4px;">UP TO</div>
+            <div style="font-size:72px;font-weight:900;line-height:0.82;letter-spacing:-4px;background:linear-gradient(135deg,#3b82f6,#60a5fa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">50%</div>
+            <div style="font-size:22px;font-weight:700;color:rgba(255,255,255,0.75);margin-top:4px;letter-spacing:1px;">OFF</div>
+          </div>
+          <div>
+            <div style="font-size:7px;letter-spacing:2px;color:rgba(255,255,255,0.25);margin-bottom:8px;">ALL CATEGORIES · LIMITED TIME ONLY</div>
+            <div style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);padding:9px 16px;border-radius:9px;font-size:9px;font-weight:700;letter-spacing:3px;text-align:center;">SHOP NOW →</div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">E-Commerce</div>
+    </div>
+
+    <!-- 9. AROMA Coffee (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#0d0700,#1c1000,#0d0800);">
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 32%,rgba(180,83,9,0.2),transparent 55%);"></div>
+        <div style="position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="display:flex;justify-content:center;">
+            <div style="position:relative;width:64px;margin-top:6px;">
+              <div style="width:64px;height:46px;background:linear-gradient(180deg,rgba(146,64,14,0.45),rgba(120,53,15,0.65));border-radius:0 0 12px 12px;border:1px solid rgba(251,191,36,0.18);"></div>
+              <div style="position:absolute;top:10px;left:6px;right:6px;height:4px;background:rgba(251,191,36,0.12);border-radius:2px;"></div>
+              <div style="width:18px;height:26px;border:1.5px solid rgba(251,191,36,0.2);border-radius:0 10px 10px 0;position:absolute;right:-16px;top:10px;border-left:none;"></div>
+              <div style="width:74px;height:7px;background:rgba(146,64,14,0.35);border-radius:100px;position:absolute;bottom:-9px;left:-5px;border:1px solid rgba(251,191,36,0.14);"></div>
+            </div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:24px;font-weight:800;letter-spacing:4px;color:#fef3c7;line-height:1;">AROMA</div>
+            <div style="font-size:7px;letter-spacing:6px;color:rgba(251,191,36,0.45);margin-top:4px;">COFFEE CO.</div>
+            <div style="width:28px;height:1px;background:rgba(251,191,36,0.28);margin:12px auto;"></div>
+            <div style="font-size:9px;color:rgba(255,255,255,0.3);line-height:1.6;font-style:italic;">"Every sip tells a story"</div>
+          </div>
+          <div style="display:flex;justify-content:center;gap:8px;">
+            <div style="width:7px;height:7px;border-radius:50%;background:rgba(251,191,36,0.35);"></div>
+            <div style="width:7px;height:7px;border-radius:50%;background:rgba(251,191,36,0.6);"></div>
+            <div style="width:7px;height:7px;border-radius:50%;background:rgba(251,191,36,0.3);"></div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Café Social Post</div>
+    </div>
+
+    <!-- 10. EARTHWISE Campaign (1x1) -->
+    <div class="gc reveal up">
+      <div style="position:absolute;inset:0;background:linear-gradient(160deg,#030d03,#071407,#030d03);">
+        <div style="position:absolute;top:-40px;right:-40px;width:140px;height:140px;background:rgba(34,197,94,0.07);border-radius:50% 0 50% 50%;transform:rotate(-45deg);border:1px solid rgba(34,197,94,0.1);"></div>
+        <div style="position:absolute;bottom:-28px;left:-28px;width:100px;height:100px;background:rgba(34,197,94,0.05);border-radius:50% 50% 0 50%;transform:rotate(45deg);border:1px solid rgba(34,197,94,0.08);"></div>
+        <div style="position:absolute;inset:0;background:radial-gradient(ellipse at 50% 65%,rgba(34,197,94,0.06),transparent 50%);"></div>
+        <div style="position:absolute;inset:0;padding:28px;display:flex;flex-direction:column;justify-content:space-between;z-index:1;">
+          <div style="display:flex;align-items:center;gap:8px;">
+            <div style="width:30px;height:30px;border-radius:50%;background:rgba(34,197,94,0.13);border:1px solid rgba(34,197,94,0.28);display:flex;align-items:center;justify-content:center;font-size:14px;">🌿</div>
+            <div style="font-size:7px;letter-spacing:4px;color:rgba(34,197,94,0.55);">EARTHWISE</div>
+          </div>
+          <div>
+            <div style="font-size:28px;font-weight:900;line-height:1.1;letter-spacing:-0.5px;">PROTECT<br><span style="background:linear-gradient(135deg,#22c55e,#86efac);-webkit-background-clip:text;-webkit-text-fill-color:transparent;">THE PLANET</span></div>
+            <div style="width:30px;height:2px;background:linear-gradient(90deg,#22c55e,transparent);border-radius:2px;margin-top:14px;"></div>
+          </div>
+          <div>
+            <div style="font-size:8px;color:rgba(255,255,255,0.27);line-height:1.6;margin-bottom:12px;">Join the movement for a cleaner, greener tomorrow.</div>
+            <div style="border:1px solid rgba(34,197,94,0.3);padding:7px 16px;border-radius:100px;font-size:8px;font-weight:600;color:#22c55e;letter-spacing:3px;display:inline-block;">JOIN US →</div>
+          </div>
+        </div>
+      </div>
+      <div class="gc-chip">Social Campaign</div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CASE STUDY -->
+<section id="casestudy">
+  <div class="section-label reveal up">Deep Dive</div>
+  <h2 class="section-title reveal up">Case Study — Nexus Brand Identity</h2>
+  <p class="section-sub reveal up">How a purposeful brand identity helped a B2B tech startup win its first 10 enterprise clients within 3 months of launch.</p>
+  <div class="case-study-wrap reveal scale">
+    <div class="cs-header">
+      <div class="cs-badge">🏷️ Brand Identity · Logo Design · Collateral</div>
+      <div class="cs-title">Nexus Technology Solutions</div>
+      <div class="cs-sub">Nexus had a strong product but a logo from 2014, no brand guidelines, and inconsistent visuals across all touchpoints. The brief: build a complete identity from scratch that positions them as a premium, modern tech partner.</div>
+    </div>
+    <div class="cs-body">
+      <div class="cs-grid">
+        <div class="cs-stat"><div class="cs-stat-num">10</div><div class="cs-stat-label">Enterprise Clients Won</div><div class="cs-stat-detail">Within 3 months of rebrand</div></div>
+        <div class="cs-stat"><div class="cs-stat-num">3×</div><div class="cs-stat-label">Website Enquiry Rate</div><div class="cs-stat-detail">↑ After new brand launch</div></div>
+        <div class="cs-stat"><div class="cs-stat-num">120+</div><div class="cs-stat-label">Brand Assets Created</div><div class="cs-stat-detail">Logo, deck, email, socials</div></div>
+      </div>
+      <div class="cs-phases">
+        <div class="cs-phase"><div class="cs-phase-num">PHASE 01</div><div class="cs-phase-title">🔍 Brand Discovery</div><p class="cs-phase-text">Ran a 2-hour brand workshop with the founding team to uncover values, target audience, and competitive positioning. Identified 3 key brand pillars: precision, trust, and momentum.</p><div class="cs-phase-tags"><span class="cs-ptag">Brand Workshop</span><span class="cs-ptag">Competitor Audit</span><span class="cs-ptag">Mood Boards</span></div></div>
+        <div class="cs-phase"><div class="cs-phase-num">PHASE 02</div><div class="cs-phase-title">✏️ Concept Development</div><p class="cs-phase-text">Explored 5 logo directions with sketches and digital drafts. The hexagon concept won — it communicates structure, connectivity, and precision. Refined through 3 rounds of feedback.</p><div class="cs-phase-tags"><span class="cs-ptag">Sketching</span><span class="cs-ptag">Digital Drafts</span><span class="cs-ptag">Client Review</span></div></div>
+        <div class="cs-phase"><div class="cs-phase-num">PHASE 03</div><div class="cs-phase-title">🎨 Identity System Build</div><p class="cs-phase-text">Built the full brand system: primary/secondary logo, colour palette, typography hierarchy, icon set, and brand voice guidelines. Created 40-page brand guidelines document.</p><div class="cs-phase-tags"><span class="cs-ptag">Illustrator</span><span class="cs-ptag">Brand Guide</span><span class="cs-ptag">Asset Library</span></div></div>
+        <div class="cs-phase"><div class="cs-phase-num">PHASE 04</div><div class="cs-phase-title">📦 Collateral & Delivery</div><p class="cs-phase-text">Applied the identity across all touchpoints — pitch deck, business cards, email signature, LinkedIn banner, and social media templates. Delivered print and digital ready files.</p><div class="cs-phase-tags"><span class="cs-ptag">Collateral Design</span><span class="cs-ptag">Print Files</span><span class="cs-ptag">Final Delivery</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- BEFORE / AFTER -->
+<section>
+  <div class="section-label reveal up">Transformation</div>
+  <h2 class="section-title reveal up">Before & After</h2>
+  <p class="section-sub reveal up">The power of intentional brand design — same company, completely different perception.</p>
+  <div class="ba-wrap reveal scale">
+    <div class="ba-screens">
+      <div class="ba-panel before">
+        <div class="ba-label before-lbl">✕ Before</div>
+        <div class="old-logo">
+          <div class="old-logo-mark"><div class="old-logo-letter">N</div></div>
+          <div class="old-logo-name">NEXUS</div>
+          <div class="old-logo-tag">TECHNOLOGY</div>
+        </div>
+        <p class="ba-desc">Generic serif font, flat colours, no personality — looks like a template</p>
+      </div>
+      <div class="ba-arrow">→</div>
+      <div class="ba-panel after">
+        <div class="ba-label after-lbl">✓ After</div>
+        <div class="new-logo">
+          <div class="new-logo-mark"><div class="new-logo-inner"></div></div>
+          <div class="new-logo-name">NEXUS</div>
+          <div class="new-logo-tag">Technology Solutions</div>
+          <div class="new-logo-palette">
+            <div class="nlp" style="background:#f97316;"></div>
+            <div class="nlp" style="background:#e11d48;"></div>
+            <div class="nlp" style="background:#0a0a0a;"></div>
+            <div class="nlp" style="background:#f5f0ee;border:1px solid #2a1a00;"></div>
+          </div>
+        </div>
+        <p class="ba-desc">Custom mark, vibrant gradient, modern feel — instantly premium</p>
+      </div>
+    </div>
+    <div class="ba-points">
+      <div class="ba-point"><div class="ba-point-icon">🎯</div><div class="ba-point-text"><strong>Brand Recognition</strong><span>Clients could describe the logo from memory after one meeting</span></div></div>
+      <div class="ba-point"><div class="ba-point-icon">💎</div><div class="ba-point-text"><strong>Perceived Value</strong><span>Nexus increased their base quote by 30% post-rebrand</span></div></div>
+      <div class="ba-point"><div class="ba-point-icon">📐</div><div class="ba-point-text"><strong>Brand Consistency</strong><span>40-page guide ensures consistency across every touchpoint</span></div></div>
+      <div class="ba-point"><div class="ba-point-icon">📈</div><div class="ba-point-text"><strong>Social Media Growth</strong><span>LinkedIn followers up 180% in the first month post-launch</span></div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="section-label reveal up">What I Offer</div>
+  <h2 class="section-title reveal up">Services</h2>
+  <p class="section-sub reveal up">Professional design services built to help brands stand out and communicate clearly.</p>
+  <div class="services-grid">
+    <div class="service-card reveal left"><div class="sc-icon">🏷️</div><div class="sc-title">Brand Identity Design</div><p class="sc-desc">Full brand identity — logo, palette, typography, and usage guidelines.</p><ul class="sc-list"><li>Logo design (multiple concepts)</li><li>Colour palette & typography</li><li>Brand style guide (PDF)</li><li>Business card & letterhead</li><li>Social media profile kit</li></ul></div>
+    <div class="service-card reveal up"><div class="sc-icon">📱</div><div class="sc-title">Social Media Design</div><p class="sc-desc">Scroll-stopping templates and creative content for Instagram, LinkedIn, and more.</p><ul class="sc-list"><li>Custom post templates</li><li>Story & reel cover designs</li><li>Highlight icons</li><li>Campaign creatives</li><li>Editable Canva/Figma files</li></ul></div>
+    <div class="service-card reveal right"><div class="sc-icon">🖼️</div><div class="sc-title">Print & Poster Design</div><p class="sc-desc">High-impact print-ready designs for events, marketing, and brand materials.</p><ul class="sc-list"><li>Event & promotional posters</li><li>Brochures & flyers</li><li>Banners & standees</li><li>Packaging design</li><li>Print-ready files (CMYK)</li></ul></div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-label reveal up">What Clients Say</div>
+  <h2 class="section-title reveal up">Testimonials</h2>
+  <p class="section-sub reveal up">Real words from real people I've had the pleasure of working with.</p>
+  <div class="testimonials-grid">
+    <div class="testi-card reveal left" style="transition-delay:0s">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Shirapti designed our entire café's social media kit and it was beyond what I imagined. Every post looks gorgeous, our followers doubled within a month, and clients keep asking who designed it!</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#f97316,#fbbf24);">M</div>
+        <div><div class="testi-name">Meera Iyer</div><div class="testi-role">Owner, Bloom Café</div><div class="testi-stars">★★★★★</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal up" style="transition-delay:0.1s">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">Our PulseConf posters went viral on Instagram and even got featured by design pages we follow. Shirapti understood the vibe immediately and delivered faster than expected. Exceptional talent!</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#e11d48,#9f1239);">R</div>
+        <div><div class="testi-name">Rohit Kapoor</div><div class="testi-role">Organiser, PulseConf</div><div class="testi-stars">★★★★★</div></div>
+      </div>
+    </div>
+    <div class="testi-card reveal right" style="transition-delay:0.2s">
+      <div class="testi-quote">"</div>
+      <p class="testi-text">The packaging Shirapti designed for Urban Threads elevated our entire brand. Customers literally photograph our boxes and post them. It's become part of our product experience. Absolutely worth every rupee.</p>
+      <div class="testi-author">
+        <div class="testi-avatar" style="background:linear-gradient(135deg,#0891b2,#06b6d4);">A</div>
+        <div><div class="testi-name">Aisha Khan</div><div class="testi-role">Founder, Urban Threads</div><div class="testi-stars">★★★★★</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label reveal up">Expertise</div>
+  <h2 class="section-title reveal up">Skills & Tools</h2>
+  <div class="skills-grid">
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Adobe Illustrator</span><span class="skill-pct">93%</span></div><div class="skill-track"><div class="skill-fill" data-width="93"></div></div></div>
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Adobe Photoshop</span><span class="skill-pct">90%</span></div><div class="skill-track"><div class="skill-fill" data-width="90"></div></div></div>
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Canva Pro</span><span class="skill-pct">97%</span></div><div class="skill-track"><div class="skill-fill" data-width="97"></div></div></div>
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Brand Identity</span><span class="skill-pct">88%</span></div><div class="skill-track"><div class="skill-fill" data-width="88"></div></div></div>
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Figma</span><span class="skill-pct">85%</span></div><div class="skill-track"><div class="skill-fill" data-width="85"></div></div></div>
+    <div class="skill-bar-card reveal up"><div class="skill-header"><span class="skill-name">Typography</span><span class="skill-pct">91%</span></div><div class="skill-track"><div class="skill-fill" data-width="91"></div></div></div>
+  </div>
+</section>
+
+<hr class="divider" />
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-box reveal scale">
+    <div>
+      <div class="section-label">Let's Work Together</div>
+      <div class="contact-title">Got a project in mind?</div>
+      <p class="contact-sub">Whether you need a fresh brand identity, a killer social media kit, or a stunning poster — I'd love to bring your vision to life.</p>
+      <div class="contact-links">
+        <a href="mailto:shirapti27@gmail.com" class="contact-link"><div class="contact-link-icon">✉️</div> shirapti27@gmail.com</a>
+        <a href="https://www.linkedin.com/in/shirapti/" target="_blank" class="contact-link"><div class="contact-link-icon">💼</div> LinkedIn — Shirapti</a>
+        <a href="https://www.instagram.com/shirapti27/" target="_blank" class="contact-link"><div class="contact-link-icon">📸</div> Instagram — @shirapti27</a>
+        <a href="#" class="contact-link"><div class="contact-link-icon">🌏</div> India — Available Worldwide</a>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm">
+      <input class="form-input" id="cf-name" type="text" placeholder="Your Name" required />
+      <input class="form-input" id="cf-email" type="email" placeholder="Your Email" required />
+      <input class="form-input" id="cf-project" type="text" placeholder="Service Needed (e.g. Logo Design)" />
+      <textarea class="form-input" id="cf-message" placeholder="Describe your project or brand..."></textarea>
+      <button class="form-btn" type="submit">Send via WhatsApp →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>Designed by <span>Shirapti Nath</span> · Graphic Design Portfolio · 2025</p>
+  <p style="margin-top:6px;">Crafted with creativity in India 🇮🇳 · <a href="https://www.instagram.com/shirapti27/" target="_blank" style="color:#fb923c;text-decoration:none;">@shirapti27</a></p>
+</footer>
+
+<script>
+// ── PARTICLES ──
+const canvas = document.getElementById('particles-canvas');
+const ctx = canvas.getContext('2d');
+let particles = [];
+let W, H;
+function resizeCanvas() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+class Particle {
+  constructor() { this.reset(); }
+  reset() {
+    this.x = Math.random() * W;
+    this.y = Math.random() * H;
+    this.size = Math.random() * 1.8 + 0.4;
+    this.speedX = (Math.random() - 0.5) * 0.35;
+    this.speedY = -Math.random() * 0.55 - 0.2;
+    this.opacity = Math.random() * 0.35 + 0.08;
+    this.color = Math.random() > 0.5 ? '249,115,22' : '225,29,72';
+  }
+  update() { this.x += this.speedX; this.y += this.speedY; if (this.y < -10 || this.x < -10 || this.x > W + 10) this.reset(); }
+  draw() { ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fillStyle = `rgba(${this.color},${this.opacity})`; ctx.fill(); }
+}
+
+for (let i = 0; i < 80; i++) particles.push(new Particle());
+function animateParticles() { ctx.clearRect(0, 0, W, H); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animateParticles); }
+animateParticles();
+
+// ── CURSOR GLOW ──
+const glow = document.getElementById('cursorGlow');
+document.addEventListener('mousemove', e => { glow.style.left = e.clientX + 'px'; glow.style.top = e.clientY + 'px'; });
+
+// ── MOUSE PARALLAX ──
+document.addEventListener('mousemove', e => {
+  const xR = (e.clientX / window.innerWidth - 0.5);
+  const yR = (e.clientY / window.innerHeight - 0.5);
+  document.querySelectorAll('[data-parallax]').forEach(el => {
+    const s = parseFloat(el.dataset.parallax);
+    el.style.transform = `translate(${xR * s * -1}px, ${yR * s * -1}px)`;
+  });
+});
+
+// ── 3D CARD TILT ──
+document.querySelectorAll('.project-card, .testi-card').forEach(card => {
+  card.addEventListener('mousemove', e => {
+    const rect = card.getBoundingClientRect();
+    const x = e.clientX - rect.left, y = e.clientY - rect.top;
+    const cx = rect.width / 2, cy = rect.height / 2;
+    const rX = ((y - cy) / cy) * -7;
+    const rY = ((x - cx) / cx) * 7;
+    card.style.transform = `perspective(1200px) rotateX(${rX}deg) rotateY(${rY}deg) translateZ(8px)`;
+  });
+  card.addEventListener('mouseleave', () => {
+    card.style.transition = 'transform 0.5s ease';
+    card.style.transform = 'perspective(1200px) rotateX(0) rotateY(0) translateZ(0)';
+  });
+  card.addEventListener('mouseenter', () => { card.style.transition = 'transform 0.1s ease'; });
+});
+
+// ── MAGNETIC BUTTONS ──
+document.querySelectorAll('.btn-primary, .nav-cta, .form-btn').forEach(btn => {
+  btn.addEventListener('mousemove', e => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.25}px, ${y * 0.25}px)`;
+  });
+  btn.addEventListener('mouseleave', () => {
+    btn.style.transform = 'translate(0,0)';
+    btn.style.transition = 'transform 0.4s cubic-bezier(0.175,0.885,0.32,1.275)';
+  });
+  btn.addEventListener('mouseenter', () => { btn.style.transition = 'transform 0.1s ease'; });
+});
+
+// ── SCROLL REVEAL ──
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) { entry.target.classList.add('visible'); revealObserver.unobserve(entry.target); }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+// ── SKILL BARS ──
+const skillObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.querySelectorAll('.skill-fill').forEach(bar => { bar.style.width = bar.dataset.width + '%'; });
+      skillObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.skills-grid').forEach(g => skillObserver.observe(g));
+
+// ── COUNTERS ──
+const counterObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      const el = entry.target, target = parseInt(el.dataset.target);
+      let current = 0; const step = target / 40;
+      const timer = setInterval(() => {
+        current = Math.min(current + step, target);
+        el.textContent = Math.floor(current) + '+';
+        if (current >= target) clearInterval(timer);
+      }, 40);
+      counterObserver.unobserve(el);
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// ── WHATSAPP FORM ──
+document.getElementById('contactForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name    = document.getElementById('cf-name').value.trim() || 'Someone';
+  const email   = document.getElementById('cf-email').value.trim();
+  const project = document.getElementById('cf-project').value.trim();
+  const message = document.getElementById('cf-message').value.trim();
+  const text = `Hi Shirapti! 👋\n\n*Name:* ${name}\n*Email:* ${email}\n*Service:* ${project}\n\n*Message:*\n${message}`;
+  window.open('https://wa.me/919842644796?text=' + encodeURIComponent(text), '_blank');
+  document.getElementById('successOverlay').classList.add('show');
+  this.reset();
+});
+
+// ── TOOL PILL STAGGER ──
+document.querySelectorAll('.tool-pill').forEach((pill, i) => { pill.style.transitionDelay = (i * 0.05) + 's'; });
+</script>
+</body>
+</html>
